@@ -1,12 +1,12 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter} from "nodemailer";
 
 // Hostinger SMTP for speaking@alwaysenoughmethod.com — used only for the Speaking Enquiry
 // form's staff notification, since MailerLite has no way to email a fixed staff address (its
 // automations only email the subscriber who triggered them). Requires SPEAKING_SMTP_HOST/PORT/
 // USER/PASSWORD in the environment, never in this repository — see .env.example.
-let transporter: nodemailer.Transporter | null = null;
+let transporter: Transporter | null = null;
 
-function getTransporter(): nodemailer.Transporter {
+function getTransporter(): Transporter {
   if (transporter) return transporter;
   const host = process.env.SPEAKING_SMTP_HOST;
   const port = process.env.SPEAKING_SMTP_PORT;
